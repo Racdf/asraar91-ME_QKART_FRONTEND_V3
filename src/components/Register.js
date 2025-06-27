@@ -11,6 +11,7 @@ import { useHistory, Link } from "react-router-dom";
 
 const Register = () => {
   const { enqueueSnackbar } = useSnackbar();
+  const history = useHistory();
   const [formData, setFormData]= useState({
     username:"",
     password:"",
@@ -41,7 +42,7 @@ const Register = () => {
    *      "message": "Username is already taken"
    * }
    */
-  const register = async (formData) => {
+   const register = async (formData) => {
     try {
       setIsLoading(true);
       if (validateInput(formData)) {
@@ -52,6 +53,7 @@ const Register = () => {
   
         if (res.status >= 200 && res.status <= 299) {
           enqueueSnackbar("Registered Successfully", { variant: "success" });
+          history.push("/login");
         }
       }
     } catch (err) {

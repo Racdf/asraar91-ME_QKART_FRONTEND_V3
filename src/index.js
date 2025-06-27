@@ -5,7 +5,7 @@ import App from "./App";
 import { SnackbarProvider } from "notistack";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@mui/system";
-// import theme from "./theme";
+import theme from "./theme";
 
 ReactDOM.render(
   <React.StrictMode>
@@ -17,7 +17,7 @@ ReactDOM.render(
           }}
           preventDuplicate
         >
-          <App />
+          <BrowserRouter><App /></BrowserRouter>
         </SnackbarProvider>
   </React.StrictMode>,document.getElementById("root")
 );
