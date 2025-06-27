@@ -7,12 +7,18 @@ import { config } from "../App";
 import Footer from "./Footer";
 import Header from "./Header";
 import "./Register.css";
+import { useHistory, Link } from "react-router-dom";
 
 const Register = () => {
   const { enqueueSnackbar } = useSnackbar();
+  const [formData, setFormData]= useState({
+    username:"",
+    password:"",
+    confirmPassword:""
+  })
+  const[isLoading,setIsLoading]= useState(false)
 
 
-  // TODO: CRIO_TASK_MODULE_REGISTER - Implement the register function
   /**
    * Definition for register handler
    * - Function to be called when the user clicks on the register button or submits the register form
@@ -36,9 +42,32 @@ const Register = () => {
    * }
    */
   const register = async (formData) => {
+    try {
+      setIsLoading(true);
+      if (validateInput(formData)) {
+        let res = await axios.post(`${config.endpoint}/auth/register`, {
+          username: formData.username,
+          password: formData.password
+        });
+  
+        if (res.status >= 200 && res.status <= 299) {
+          enqueueSnackbar("Registered Successfully", { variant: "success" });
+        }
+      }
+    } catch (err) {
+      if (err.response && err.response.data && err.response.data.message) {
+        enqueueSnackbar(err.response.data.message, { variant: "error" });
+      } else {
+        enqueueSnackbar(
+          "Something went wrong. Check that the backend is running, reachable and returns valid JSON.",
+          { variant: "error" }
+        );
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  // TODO: CRIO_TASK_MODULE_REGISTER - Implement user input validation logic
   /**
    * Validate the input values so that any bad or illegal values are not passed to the backend.
    *
@@ -57,7 +86,33 @@ const Register = () => {
    * -    Check that confirmPassword field has the same value as password field - Passwords do not match
    */
   const validateInput = (data) => {
+    if(!data.username){
+      enqueueSnackbar("Username is a required field",{variant:"warning"})
+      return false
+    }
+    if(!data.password){
+      enqueueSnackbar("Password is a required field",{variant:"warning"})
+      return false
+    }
+    if(data.username.length<6){
+      enqueueSnackbar("Username must be at least 6 characters",{variant:"warning"})
+      return false
+    }
+    if(data.password.length<6){
+      enqueueSnackbar("Password must be at least 6 characters",{variant:"warning"})
+      return false
+    }
+    if(data.password!==data.confirmPassword){
+      enqueueSnackbar("Passwords do not match",{variant:"warning"})
+      return false
+    }
+
+    return true
   };
+
+  const handleChange=(e)=>{
+    setFormData(()=>({...formData,[e.target.name]:e.target.value}))
+  }
 
   return (
     <Box
@@ -76,6 +131,8 @@ const Register = () => {
             variant="outlined"
             title="Username"
             name="username"
+            value={formData.username}
+            onChange={(e)=>handleChange(e)}
             placeholder="Enter Username"
             fullWidth
           />
@@ -84,6 +141,8 @@ const Register = () => {
             variant="outlined"
             label="Password"
             name="password"
+            value={formData.password}
+            onChange={(e)=>handleChange(e)}
             type="password"
             helperText="Password must be atleast 6 characters length"
             fullWidth
@@ -94,18 +153,21 @@ const Register = () => {
             variant="outlined"
             label="Confirm Password"
             name="confirmPassword"
+            value={formData.confirmPassword}
+            onChange={(e)=>handleChange(e)}
             type="password"
             fullWidth
           />
-           <Button className="button" variant="contained">
-            Register Now
-           </Button>
+          <Box sx={{display:"flex",justifyContent:"center"}}>
+            {isLoading?<CircularProgress size={24}/>:<Button fullWidth className="button" variant="contained" onClick={()=>register(formData)}>Register Now</Button>}
+          </Box>
           <p className="secondary-action">
             Already have an account?{" "}
-             <a className="link" href="#">
+	    <a className="link" href="#">
               Login here
              </a>
           </p>
+          
         </Stack>
       </Box>
       <Footer />
