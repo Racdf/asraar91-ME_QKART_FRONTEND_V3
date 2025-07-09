@@ -53,7 +53,6 @@ const Register = () => {
         `${config.endpoint}/auth/register`,
         postData
       );
-      console.log(response);
       if (response.data.success) {
         enqueueSnackbar("Success", { variant: "success" });
       }
