@@ -1,1 +1,5 @@
-{"port":8082}
+{
+    "port":8082,
+    "jwtSecret": "87c7d8c7c176311fd17dacd50d1db5b13e58f7f70f1a485a433eabaa5ec417823d4ce020f05219ced368fd3c2f6e31108125cdae75cfa584d15a8d425a4b47bb"
+    
+}

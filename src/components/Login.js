@@ -10,13 +10,13 @@ import Header from "./Header";
 import "./Login.css";
 
 const Login = () => {
+  const history= useHistory();
   const { enqueueSnackbar } = useSnackbar();
-  const [formData, setFormData]= useState({
-    username:"",
-    password:"",
-  })
-  const[isLoading,setIsLoading]= useState(false)
-  const history=useHistory()
+  const [data, setData] = useState({
+    username: "",
+    password: "",
+  });
+  const [loading, setLoading] = useState(false);
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Fetch the API response
   /**
@@ -44,31 +44,40 @@ const Login = () => {
    *
    */
   const login = async (formData) => {
-    try{
-      setIsLoading(true)
-      if(validateInput(formData)){
-        let res=await axios.post(`${config.endpoint}/auth/login`,{
-          username:formData.username,
-          password:formData.password
-        })
+    setLoading(true);
+    const postData = {
+      username: formData.username,
+      password: formData.password,
+    };
 
-        if(res.status>=200 && res.status<=299){
-          enqueueSnackbar("Logged in successfully",{variant:"success"})
-        }
-
-        persistLogin({token:res.data.token,username:res.data.username,balance:res.data.balance})
-        history.push("/")
+    if(validateInput(formData)){
+    try {
+      const response = await axios.post(
+        `${config.endpoint}/auth/login`,
+        postData
+      );
+      console.log(response);
+      if (response.data.success) {
+        persistLogin(response.data.token,response.data.username,response.data.balance)
+        enqueueSnackbar("Logged in", { variant: "success" });
       }
-    }
-    catch(err){
-      if(err.response.status==400){
-        enqueueSnackbar(err.response.data.message,{variant:"error"})
+      history.push('/');
+      setLoading(false);
+      return response;
+    } catch (e) {
+      setLoading(false);
+      if (e.response.status === 400) {
+        enqueueSnackbar(e.response.data.message, { variant: "error" });
+      } else {
+        enqueueSnackbar("Something went wrong!", { variant: "error" });
       }
-      else enqueueSnackbar("Something went wrong. Check that the backend is running, reachable and returns valid JSON.",{variant:"error"})
+      console.log(e);
     }
-    finally{
-      setIsLoading(false)
-    }
+  }
+    setData({
+      username: "",
+      password: "",
+    });
   };
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Validate the input
@@ -87,15 +96,17 @@ const Login = () => {
    * -    Check that password field is not an empty value - "Password is a required field"
    */
   const validateInput = (data) => {
-    if(!data.username){
-      enqueueSnackbar("Username is a required field",{variant:"warning"})
+    if(data.username.length === 0){
+      enqueueSnackbar("Username is a required field", {variant : "warning"})
+      return false;
+    }
+    else if(data.password.length === 0){
+      enqueueSnackbar("Password is a required field", {variant : "warning"})
       return false
     }
-    if(!data.password){
-      enqueueSnackbar("Password is a required field",{variant:"warning"})
-      return false
+    else{
+      return true
     }
-    return true
   };
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Persist user's login information
@@ -114,17 +125,11 @@ const Login = () => {
    * -    `username` field in localStorage can be used to store the username that the user is logged in as
    * -    `balance` field in localStorage can be used to store the balance amount in the user's wallet
    */
-  const persistLogin = ({token, username, balance}) => {
-    window.localStorage.setItem("token",token)
-    window.localStorage.setItem("username",username)
-    window.localStorage.setItem("balance",balance)
-
+  const persistLogin = (token, username, balance) => {
+    localStorage.setItem("token",token)
+    localStorage.setItem("username",username)
+    localStorage.setItem("balance",balance)
   };
-
-  const handleChange=(e)=>{
-    setFormData(()=>({...formData,[e.target.name]:e.target.value}))
-  }
-
 
   return (
     <Box
@@ -141,33 +146,36 @@ const Login = () => {
             id="username"
             label="Username"
             variant="outlined"
-            title="Username"
             name="username"
-            value={formData.username}
-            onChange={(e)=>handleChange(e)}
+            title="Username"
             placeholder="Enter Username"
+            onChange={(e) => setData({ ...data, username: e.target.value })}
             fullWidth
-          />
+          ></TextField>
           <TextField
+            type="password"
             id="password"
-            variant="outlined"
             label="Password"
             name="password"
-            value={formData.password}
-            onChange={(e)=>handleChange(e)}
-            type="password"
-            helperText="Password must be atleast 6 characters length"
+            title="Password"
+            variant="outlined"
+            placeholder="Enter password"
             fullWidth
-            placeholder="Enter a password with minimum 6 characters"
-          />
-          <Box sx={{display:"flex",justifyContent:"center"}}>
-            {isLoading?<CircularProgress size={24}/>:<Button fullWidth className="button" variant="contained" onClick={()=>login(formData)}>LOGIN TO QKART</Button>}
-          </Box>
+            onChange={(e) => setData({ ...data, password: e.target.value })}
+          ></TextField>
+          <Button
+            className="button"
+            variant="contained"
+            onClick={() => login(data)}
+          >
+            LOGIN TO QKART
+          </Button>
           <p className="secondary-action">
-            Dont have an account?
-            <Link to="/register">Register Now</Link>
+            Don't have an account?{" "}
+            <Link className="link" to="/register">
+              Register Now
+            </Link>
           </p>
-          
         </Stack>
       </Box>
       <Footer />
