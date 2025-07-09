@@ -93,7 +93,6 @@ const Products = () => {
       const response = await axios.get(`${config.endpoint}/products`);
       setFilteredProducts(response.data);
       setProducts(response.data); //changing the products array
-      console.log(response.data);
     } catch (e) {
       if (e.response && e.response.status === 500) {
         enqueueSnackbar(e.response.data.message, { variant: "error" });
