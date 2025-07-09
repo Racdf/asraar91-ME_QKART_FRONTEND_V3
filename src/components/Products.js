@@ -219,7 +219,6 @@ const Products = () => {
           Authorization: `Bearer ${token}`,
         },
       });
-      console.log(response.data);
       setItems(response.data); // an array of objects containing productId and qty only.
       return response.data;
     } catch (e) {

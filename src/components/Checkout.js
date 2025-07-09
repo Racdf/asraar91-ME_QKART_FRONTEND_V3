@@ -465,7 +465,8 @@ const Checkout = () => {
   // TODO: CRIO_TASK_MODULE_CHECKOUT - Fetch addressses if logged in, otherwise show info message and redirect to Products page
 
   // Fetch products and cart data on page load
-  useEffect(async () => {
+  useEffect(() => {
+    async function fetchData() {
     const productsData = await getProducts();
 
       const cartData = await fetchCart(token);
@@ -475,7 +476,7 @@ const Checkout = () => {
         setItems(cartDetails);
       }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }fetchData();}, []);
 
   useEffect(() => {
     
