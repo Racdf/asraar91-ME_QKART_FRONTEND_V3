@@ -1,4 +1,4 @@
-import { Button, CircularProgress, Stack, TextField } from "@mui/material";
+import { Button, Stack, TextField } from "@mui/material";
 import { Box } from "@mui/system";
 import axios from "axios";
 import { useSnackbar } from "notistack";
@@ -16,7 +16,7 @@ const Login = () => {
     username: "",
     password: "",
   });
-  const [loading, setLoading] = useState(false);
+  const [setLoading] = useState(false);
 
   // TODO: CRIO_TASK_MODULE_LOGIN - Fetch the API response
   /**
