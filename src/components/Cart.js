@@ -13,7 +13,11 @@ import "./Cart.css";
 // Definition of Data Structures used
 /**
  * @typedef {Object} Product - Data on product available to buy
+<<<<<<< ours
  *
+=======
+ * 
+>>>>>>> theirs
  * @property {string} name - The name or title of the product
  * @property {string} category - The category that the product belongs to
  * @property {number} cost - The price to buy the product
@@ -24,7 +28,11 @@ import "./Cart.css";
 
 /**
  * @typedef {Object} CartItem -  - Data on product added to cart
+<<<<<<< ours
  *
+=======
+ * 
+>>>>>>> theirs
  * @property {string} name - The name or title of the product in cart
  * @property {string} qty - The quantity of product added to cart
  * @property {string} category - The category that the product belongs to
@@ -39,7 +47,11 @@ import "./Cart.css";
  *
  * @param { Array.<{ productId: String, qty: Number }> } cartData
  *    Array of objects with productId and quantity of products in cart
+<<<<<<< ours
  *
+=======
+ * 
+>>>>>>> theirs
  * @param { Array.<Product> } productsData
  *    Array of objects with complete data on all available products
  *
@@ -93,6 +105,7 @@ export const getTotalCartValue = (items = []) => {
  *
  */
 export const getTotalItems = (items = []) => {
+<<<<<<< ours
   const totalItems = items
     .map((item) => item.qty)
     .reduce((totalItems, n) => totalItems + n);
@@ -111,17 +124,41 @@ export const getTotalItems = (items = []) => {
  *    Handler function which reduces the quantity of a product in cart by 1
  *
  *
+=======
+};
+
+// TODO: CRIO_TASK_MODULE_CHECKOUT - Add static quantity view for Checkout page cart
+/**
+ * Component to display the current quantity for a product and + and - buttons to update product quantity on cart
+ * 
+ * @param {Number} value
+ *    Current quantity of product in cart
+ * 
+ * @param {Function} handleAdd
+ *    Handler function which adds 1 more of a product to cart
+ * 
+ * @param {Function} handleDelete
+ *    Handler function which reduces the quantity of a product in cart by 1
+ * 
+ * @param {Boolean} isReadOnly
+ *    If product quantity on cart is to be displayed as read only without the + - options to change quantity
+ * 
+>>>>>>> theirs
  */
 const ItemQuantity = ({
   value,
   handleAdd,
   handleDelete,
+<<<<<<< ours
   isReadOnly = false,
 }) => {
   if (isReadOnly) {
     return <Box>Qty : {value}</Box>;
   }
 
+=======
+}) => {
+>>>>>>> theirs
   return (
     <Stack direction="row" alignItems="center">
       <IconButton size="small" color="primary" onClick={handleDelete}>
@@ -139,6 +176,7 @@ const ItemQuantity = ({
 
 /**
  * Component to display the Cart view
+<<<<<<< ours
  *
  * @param { Array.<Product> } products
  *    Array of objects with complete data of all available products
@@ -154,6 +192,28 @@ const ItemQuantity = ({
 const Cart = ({ products, items = [], handleQuantity, isReadOnly = false }) => {
   const history = useHistory();
   const token = localStorage.getItem("token");
+=======
+ * 
+ * @param { Array.<Product> } products
+ *    Array of objects with complete data of all available products
+ * 
+ * @param { Array.<Product> } items
+ *    Array of objects with complete data on products in cart
+ * 
+ * @param {Function} handleDelete
+ *    Current quantity of product in cart
+ * 
+ * @param {Boolean} isReadOnly
+ *    If product quantity on cart is to be displayed as read only without the + - options to change quantity
+ * 
+ */
+const Cart = ({
+  products,
+  items = [],
+  handleQuantity,
+}) => {
+
+>>>>>>> theirs
   if (!items.length) {
     return (
       <Box className="cart empty">
@@ -247,6 +307,7 @@ const Cart = ({ products, items = [], handleQuantity, isReadOnly = false }) => {
             ${getTotalCartValue(items)}
           </Box>
         </Box>
+<<<<<<< ours
       </Box>
       {!isReadOnly ? (
         <Box display="flex" justifyContent="flex-end" className="cart-footer">
@@ -320,6 +381,10 @@ const Cart = ({ products, items = [], handleQuantity, isReadOnly = false }) => {
             </Box>
         </Box>
       )}
+=======
+
+      </Box>
+>>>>>>> theirs
     </>
   );
 };
