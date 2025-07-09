@@ -28,6 +28,7 @@
 .link {
     font-weight: 700;
     text-decoration: none;
+    color: #45c09f;
 }
 
 .link:focus {

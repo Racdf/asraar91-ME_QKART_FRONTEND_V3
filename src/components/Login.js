@@ -131,7 +131,7 @@ const Login = () => {
             )}
           </Box>
           <p className="secondary-action">
-            Don’t have an account? <Link to="/register">Register Now</Link>
+            Don’t have an account? <Link className="link" to="/register">Register Now</Link>
           </p>
         </Stack>
       </Box>
