@@ -15,7 +15,7 @@ function App() {
          <Switch>
           <Route path="/register" component={Register}/>
           <Route path="/login" component={Login}/>
-          <Route path="/" component={Products}/>
+          <Route exact path="/" component={Products} />
         </Switch>
     </div>
   );

@@ -3,12 +3,15 @@ import ReactDOM from "react-dom";
 import "./index.css";
 import App from "./App";
 import { SnackbarProvider } from "notistack";
-import { BrowserRouter } from "react-router-dom";
-import { ThemeProvider } from "@mui/system";
+import {ThemeProvider} from "@mui/material";
 import theme from "./theme";
+import {BrowserRouter as Router} from "react-router-dom";
 
+// TODO: CRIO_TASK_MODULE_REGISTER - Add Target container ID (refer public/index.html)
 ReactDOM.render(
   <React.StrictMode>
+    <Router>
+    <ThemeProvider theme={theme}>
         <SnackbarProvider
           maxSnack={1}
           anchorOrigin={{
@@ -17,7 +20,10 @@ ReactDOM.render(
           }}
           preventDuplicate
         >
-          <BrowserRouter><App /></BrowserRouter>
+          <App />
         </SnackbarProvider>
-  </React.StrictMode>,document.getElementById("root")
+        </ThemeProvider>
+        </Router>
+  </React.StrictMode>,
+   document.getElementById('root')
 );
